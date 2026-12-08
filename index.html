@@ -3,7 +3,8 @@
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>JoshuaLyonsPortfolio</title>
+   <title>Joshua Lyons | QA Engineer &amp; Software Tester</title>
+   <meta name="description" content="Portfolio of Joshua Lyons, QA engineer and software tester based in London.">
 
    <!-- Font: Poppins (from Google Fonts) -->
    <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,11 +25,11 @@
          <a href="/">Joshua Lyons - QA Engineer/Software Tester</a>
       </div>
       <div class="right">
-         <a href="http://github.com/shualyons" target="_blank">
+         <a href="https://github.com/shualyons" target="_blank" rel="noopener">
             <i class="fa-brands fa-github"></i>
             <span>Github</span>
          </a>
-         <a href="http://linkedin.com/in/shualyons" target="_blank">
+         <a href="https://linkedin.com/in/shualyons" target="_blank" rel="noopener">
             <i class="fa-brands fa-linkedin"></i>
             <span>LinkedIn</span>
          </a>
@@ -70,6 +71,8 @@
             <div class="skill"><i class="fa-brands fa-git"></i> <span>Git/Github</span></div>
             <div class="skill"><i class="fa-brands fa-jira"></i> <span>Jira</span></div>
             <div class="skill"><i class="fa-solid fa-code"></i> <span>TestRail</span></div>
+            <div class="skill"><i class="fa-solid fa-vial-circle-check"></i> <span>Playwright</span></div>
+            <div class="skill"><i class="fa-solid fa-gears"></i> <span>GitHub Actions</span></div>
             <div class="skill"><i class="fa-brands fa-confluence"></i> <span>Confluence</span></div>
          </div>
       </section>
@@ -77,16 +80,34 @@
       <!-- SECTION 3: Projects -->
       <section id="projects" class="projects-section">
          <h2>Projects</h2>
+
+         <div class="series-intro">
+            <h3>PS1 save tools</h3>
+            <p>A series of browser tools for PlayStation memory cards. Each one decodes a game's save format, edits it safely and was tested on real saves in the DuckStation emulator. Everything runs in the browser, so players' save files never leave their computer.</p>
+         </div>
+
          <div class="projects-grid">
 
             <!-- Project 1: FM Save Editor -->
             <div class="project-card">
                <img src="./assets/images/fm-save-editor-preview.jpg" alt="FM Save Editor screenshot">
                <p class="project-title">FM Save Editor</p>
-               <p class="project-description">A web-based save file editor for Yu-Gi-Oh! Forbidden Memories - modify your deck, cards, and progress directly in the browser.</p>
+               <p class="project-description">A browser save editor for Yu-Gi-Oh! Forbidden Memories - edit your deck, trunk and starchips. Works with the US, European and Japanese versions.</p>
+               <details class="tested">
+                  <summary>How I tested it</summary>
+                  <ul>
+                     <li>Edited saves loaded in DuckStation for all three regions, including a save converted between two European discs</li>
+                     <li>Recreated the game's anti-tamper check (CRC-16 plus a pseudo-random seal) and confirmed the game accepts edited saves</li>
+                     <li>Edge cases: damaged saves, other games' saves, empty cards and unusual .gme files are all refused safely</li>
+                     <li>Security: fuzzed with 31 malformed files, script injection through save names, strict Content Security Policy</li>
+                     <li>Automated Playwright tests run on every change with GitHub Actions</li>
+                  </ul>
+                  <a href="https://github.com/ShuaLyons/fm-save-editor/blob/main/docs/TEST_PLAN.md" target="_blank" rel="noopener">Test plan</a> &middot;
+                  <a href="https://github.com/ShuaLyons/fm-save-editor/blob/main/docs/TEST_REPORT.md" target="_blank" rel="noopener">Test report</a>
+               </details>
                <div class="project-buttons">
-                  <a class="btn btn-demo" href="https://shualyons.github.io/fm-save-editor/" target="_blank">▶ Live Demo</a>
-                  <a class="btn btn-github" href="https://github.com/ShuaLyons/fm-save-editor" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+                  <a class="btn btn-demo" href="https://shualyons.github.io/fm-save-editor/" target="_blank" rel="noopener">▶ Live Demo</a>
+                  <a class="btn btn-github" href="https://github.com/ShuaLyons/fm-save-editor" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
                </div>
             </div>
 
@@ -95,9 +116,19 @@
                <img src="./assets/images/thps2-save-editor-preview.jpg" alt="THPS2 Save Editor screenshot">
                <p class="project-title">THPS2 Save Editor</p>
                <p class="project-description">A browser-based save editor for Tony Hawk's Pro Skater 2 on PS1 (US &amp; EU) - edit cash, stats, goals, medals, gaps, cheats and unlocks on your memory card.</p>
+               <details class="tested">
+                  <summary>How I tested it</summary>
+                  <ul>
+                     <li>The saves have no checksum, so every feature was checked by loading edited saves in DuckStation</li>
+                     <li>Confirmed the gap order in-game where sources disagreed</li>
+                     <li>Tested against real memory cards, including a 100% save</li>
+                     <li>20,000 random edits, damaged and malformed files, and script injection through save and skater names</li>
+                     <li>Automated Playwright tests run on every change with GitHub Actions</li>
+                  </ul>
+               </details>
                <div class="project-buttons">
-                  <a class="btn btn-demo" href="https://shualyons.github.io/thps2-save-editor/" target="_blank">▶ Live Demo</a>
-                  <a class="btn btn-github" href="https://github.com/ShuaLyons/thps2-save-editor" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+                  <a class="btn btn-demo" href="https://shualyons.github.io/thps2-save-editor/" target="_blank" rel="noopener">▶ Live Demo</a>
+                  <a class="btn btn-github" href="https://github.com/ShuaLyons/thps2-save-editor" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
                </div>
             </div>
 
@@ -106,13 +137,25 @@
                <img src="./assets/images/ps1-memory-card-manager-preview.jpg" alt="PS1 Memory Card Manager screenshot">
                <p class="project-title">PS1 Memory Card Manager</p>
                <p class="project-description">A browser-based memory card manager for the PlayStation (PS1) - copy saves between two cards, bring back deleted saves, and import or export single saves.</p>
+               <details class="tested">
+                  <summary>How I tested it</summary>
+                  <ul>
+                     <li>Hand-built test cards covering every supported format, split saves, Japanese titles and animated icons</li>
+                     <li>A save deleted by a real PS1, a broken leftover block and a full card</li>
+                     <li>Every saved card checked by a separate validator written independently of the manager</li>
+                     <li>Undelete verified to restore the card byte for byte</li>
+                     <li>Automated Playwright tests run on every change with GitHub Actions</li>
+                  </ul>
+               </details>
                <div class="project-buttons">
-                  <a class="btn btn-demo" href="https://shualyons.github.io/ps1-memory-card-manager/" target="_blank">▶ Live Demo</a>
-                  <a class="btn btn-github" href="https://github.com/ShuaLyons/ps1-memory-card-manager" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+                  <a class="btn btn-demo" href="https://shualyons.github.io/ps1-memory-card-manager/" target="_blank" rel="noopener">▶ Live Demo</a>
+                  <a class="btn btn-github" href="https://github.com/ShuaLyons/ps1-memory-card-manager" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
                </div>
             </div>
 
          </div>
+
+         <p class="ai-note">These projects were built with AI assistance (Claude, by Anthropic). I decided what to build, researched the save formats and existing tools, directed the design, and planned and carried out the testing.</p>
       </section>
 
       <!-- SECTION 4: Contact -->
@@ -125,15 +168,15 @@
                <p>📍 Based in London, United Kingdom</p>
             </div>
 
-            <form>
+            <form id="contact-form">
                <label for="name">Name</label>
-               <input type="text" id="name">
+               <input type="text" id="name" required>
 
                <label for="email">Email</label>
-               <input type="email" id="email">
+               <input type="email" id="email" required>
 
                <label for="message">Message</label>
-               <textarea id="message"></textarea>
+               <textarea id="message" required></textarea>
 
                <button type="submit">Send Message</button>
             </form>
@@ -145,6 +188,8 @@
    <footer>
       <a class="btn-outline" href="./public/JoshuaLyonsCV.pdf" target="_blank">Resume/CV</a>
    </footer>
+
+   <script src="./script.js"></script>
 
 </body>
 </html>
