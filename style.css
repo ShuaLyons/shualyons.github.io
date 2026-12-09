@@ -50,7 +50,7 @@ section {
    BUTTONS (reused in several places)
    ========================================== */
 
-/* Blue outlined button: profile links + footer CV link */
+/* Blue outlined button: profile links + contact links */
 .btn-outline {
     display: inline-block;
     padding: 5px 10px;
@@ -296,58 +296,35 @@ nav .right a:last-child {
     margin-bottom: 100px;
 }
 
-/* Text on the left, form on the right */
-.contact-content {
-    display: flex;
-    gap: 50px;
+.contact-section h2 {
+    text-align: center;
+    margin-bottom: 30px;
 }
 
-.contact-content .text {
-    flex: 1;
+/* White card, matching the project cards */
+.contact-card {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.contact-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.contact-links {
     margin-top: 20px;
 }
 
-.contact-content form {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.contact-content input,
-.contact-content textarea {
-    font-family: inherit;
-    border: 2px solid var(--link-color);
-    background-color: transparent;
-    padding: 10px;
-    margin-bottom: 15px;
-    outline: none;
-    resize: none;
-}
-
-.contact-content button {
-    font-family: inherit;
-    font-size: 16px;
-    color: #fff;
-    background-color: var(--link-color);
-    border: none;
-    height: 50px;
-    cursor: pointer;
-    transition: 0.1s;
-}
-
-.contact-content button:hover {
-    filter: brightness(0.9); /* slightly darker */
-}
-
-
-/* ==========================================
-   SECTION 5: FOOTER
-   ========================================== */
-footer {
-    padding: 30px 50px;
-    margin-top: 50px;
-    border-top: 1px solid lightgray;
-    text-align: center;
+/* Undo the right-hand gap so the row stays centred */
+.contact-links .btn-outline {
+    margin: 0 5px 10px;
 }
 
 
@@ -378,11 +355,6 @@ footer {
     .profile-section .headshot img {
         width: 240px;
         height: 240px;
-    }
-
-    /* Contact text above the form */
-    .contact-content {
-        flex-direction: column;
     }
 }
 
